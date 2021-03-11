@@ -6,7 +6,7 @@ This page will go over how to set up visual novels on all platforms.
 
 Check out the [Resources](/resources/#the-following-may-be-nsfw) page to find where to get Visual novels.
 
-Visual novels for Microsoft Windows are distributed commonly in disc image files. Usually in .ISO and sometimes .MDF/.MDS files, they must first be mounted before you run the installer and then you will be able to play the game.  
+Visual novels for Microsoft Windows are distributed commonly in disc image files. Usually in .ISO and sometimes .MDF/.MDS files, or, these files but contained in a .rar/.zip/.7z file.
 
 !!! question "Glossary: disc image file"
 	A disc image file does not refer to a picture of a disc, rather it is a file (usually `.iso`) that contains an exact copy of what was on a disc. Remember: Japanese visual novels are sold on optical discs, and then people make an exact copy of what is on the disc onto an `.iso` or `.mdf/.mds` file.
@@ -17,13 +17,22 @@ Visual novels are always Microsoft Windows applications. If you have a Windows P
 
 ### Step 1. Setting Japanese Locale
 
+!!! tip "Word of Wisdom"
+	Always create a Restore Point before making any administrative modifications to your system, even if what you're doing is extremely unlikely to cause any damage. ++windows+r++ > `sysdm.cpl` > System Protection > Create > *enter a name*
+
 Japanese visual novels will not run without Japanese locale. You may use a locale emulator, though it is less of a hassle to just change system-wide locale in my opinion.
 Follow the steps below to set Japanese locale on your Windows system.  
 
-1. Open the Run dialog box using *Windows Key+R*
-2. Type `intl.cpl` and hit enter.
-3. Click on the Administrative tab, go to Change System Locale and select Japanese (Japan) and click OK.
+1. Open the Run dialog box using ++windows+r++
+2. Type `intl.cpl` and hit ++enter++.
+3. Click on the **Administrative** tab, go to **Change System Locale** and select **Japanese (Japan)** and click **OK**.
 4. Reboot your PC to apply the changes.
+
+Japanese locale can also be enabled using **Windows Powershell (Administrator)**:
+```powershell
+Set-WinSystemLocale -SystemLocale ja-JP; Restart-Computer
+```
+This will restart your PC.
 
 ### Step 2. Extracting archives and mounting images
 
@@ -81,39 +90,64 @@ After that, you should just be able to launch the game!
 
 !!! info "Common problems"
 	Common problems that persist is the game asking for the original disc to be inserted, even after a crack is applied, restart your PC to fix this.
-	Another issue is the game not loading at all or having jumbled text, in this case, check Japanese locale is set and then restart your PC.
+	Another issue is the game not loading at all or having garbled text, in this case, check Japanese locale is set and then restart your PC.
+!!! tip "No Crack?"
+	If there is no crack available for your VN, and your VN does not launch, use [AlphaROMdiE](https://cdn.discordapp.com/attachments/813105334763126814/813105570567159898/AlphaROMdiE-Build20140214.zip). See pictures within .zip file for instructions.
 
 Now go back to [Visual Novel Guide](https://learnjapanese.moe/vn/#looking-up-words-in-vns-using-yomichan-and-textractor) to learn how to use Textractor with Yomichan.
 
+### Windows: Troubleshooting
+
+!!! info "Direct3D, Visual C++ Related Issues" 
+	This can be easily fixed by installing DirectX [here](https://www.microsoft.com/en-us/Download/confirmation.aspx?id=35) and all the Visual C++ Redistributable Runtimes [here](https://www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/).  
+!!! info "Garbled Text (文字化け)"  
+	Solution 1: Check [Japanese locale](#step-1-setting-japanese-locale) and restart your PC.  
+	Solution 2: Install Japanese fonts. Download [this .zip file](https://drive.google.com/file/d/1OiBgAmt3vPRu08gPpxFfzrtDgarBGszK/view?usp=drivesdk). Extract, ++ctrl+a++(select all), Right click, Install, check "Do this for all current items", then Yes.  
+!!! info "Japan Time Zone Required"
+	Make sure all patch(es)/crack(s) are applied. If the problem persists, do the following: ++windows+i++ > Time & Language > "Set time zone automatically" OFF > Time zone: (UTC+9:00 Osaka, Sapporo, Tokyo)
+
+!!! info "Legacy Visual Novels"
+	If your visual novel is particularly old and does not work with recent versions of Windows, you can try using a [Windows XP Virtual Machine](#windows-xp-virtual-machine)  
+!!! failure  "Rare error: Boot failure 0xc000000f"  
+	This is an issue that happens after locale settings are changed on a system that is missing NLS (National Language Support) files. If this happens to you, then it is likely you were using a **unofficial modified copy of Windows**. See [this article](https://support.microsoft.com/en-us/windows/about-genuine-windows-0b88ba3d-f799-7c15-9f36-2be445a56493) to check. Also check Windows Update for Japanese language packs and [Microsoft Software Download Center](https://www.microsoft.com/en-us/software-download/) for getting clean disc images for Windows. If you need to restore your system, insert a Windows recovery media and restore from a restore point.  
+
 ## macOS
+
+Visual novels are only Microsoft Windows applications, therefore if you want to run a visual novel on your Mac you must either, virtualize/dual boot Windows or use *Wine*.
 
 ### Virtual Machines (10.11 - 11.x)
 
-It is usually best to use a VM of Microsoft Windows 7, as it works on newer Macs and does not have a tedious hacky setup like Wine. Why not Windows 10? Simply because 10 is not necessary for Visual Novels and is also bloated.  
+It is usually best to use a Virtual Machine of Microsoft Windows 7, as it works on newer Macs and does not have a hacky setup like Wine. Why not Windows 10? Simply because 10 is not necessary for Visual Novels and is also bloated.  
 
-Search on Google for how to run a Windows virtual machine on your Mac using Parallels (paid) or VirtualBox (free)  
+Search on Google for how to run a Windows virtual machine on your Mac using Parallels (paid) or VirtualBox (free). I do not own an actual Mac, so I can't provide instructions on how to do this. Fortunately this isn't VN specific, and you can just find instructions everywhere on Google.    
 Contact me on Discord if you need help with getting either a Windows XP, 7 or 10 ISO.  
 
 ### Boot Camp Assistant (Intel® based Macs)
 
-All Intel-based Macs are able to run Microsoft Windows, with the exception of Macs that predate 2007.   
+You can check if your Mac is an Intel® based Mac by doing the following command in Terminal:
+```bash
+sysctl -n machdep.cpu.brand_string 
+```
+You can pipe this together with `| grep Intel(R)` if you want.  
+
+All Intel® based Macs are able to run Microsoft Windows, with the exception of Macs that predate 2007.   
 If your Mac supports it, I recommend you run Windows 7 instead of Windows 10.  
 
 **Macs that support Windows 7:**  
 
-Any Intel-based Mac that predates 2014. (With the exception of 2013 Mac Pro)
+Any Intel® based Mac that predates 2014. (With the exception of 2013 Mac Pro)
 
 **Macs that support Windows 10:**
 
-Intel-based MacBook introduced in 2015 or later   
-Intel-based MacBook Air introduced in 2012 or later  
-Intel-based MacBook Pro introduced in 2012 or later   
-Intel-based Mac mini introduced in 2012 or later   
-Intel-based iMac introduced in 2012 or later  
-Intel-based iMac Pro (all models)    
-Intel-based Mac Pro introduced in 2013 or later     
+Intel® based MacBook introduced in 2015 or later   
+Intel® based MacBook Air introduced in 2012 or later  
+Intel® based MacBook Pro introduced in 2012 or later   
+Intel® based Mac mini introduced in 2012 or later   
+Intel® based iMac introduced in 2012 or later  
+Intel® based iMac Pro (all models)    
+Intel® based Mac Pro introduced in 2013 or later     
 
-Search on Google for how to use Boot Camp on your Mac.
+Search on Google for how to use Boot Camp on your Mac. I do not own an actual Mac, so I can't provide instructions on how to do this. Fortunately this isn't VN specific, and you can just find instructions everywhere on Google.
 Contact me on Discord if you need help with getting either a Windows 7 or 10 ISO.  
 
 ### Wine (10.8 - 11.x)
@@ -126,12 +160,12 @@ Contact me on Discord if you need help with getting either a Windows 7 or 10 ISO
 	macOS has poor backwards compatibility, therefore this guide may not work for everyone. 
 
 
-Wine, in layman's terms, allows you to run Microsoft Windows programs on your Mac without any virtualization or dual booting.
+Wine, in layman's terms, allows you to run Microsoft Windows applications on your Mac without any virtualization or dual booting.
  
 #### Step 1. Installing Japanese fonts on your Mac.
 
 You can download all Japanese fonts needed from [this archive](https://drive.google.com/file/d/1gOv5Y4eDMtZTFJIXFWY62nFqkmeeBMkD/view?usp=sharing). Next you need to double click on the archive in Finder, it will extract it into the folder "macOS Japanese Fonts [learnjapanese.moe]"  
-Now press `⌘+Space` to bring up Spotlight Search and search for *Font Book.* Now click the + button in Font Book, and select the folder *macOS Japanese Fonts [learnjapanese.moe]* and click *Open* to install the required fonts.
+Now press ++command+space++ to bring up Spotlight Search and search for *Font Book.* Now click the + button in Font Book, and select the folder *macOS Japanese Fonts [learnjapanese.moe]* and click *Open* to install the required fonts.
 
 #### Step 2. Using the Terminal and installing Brew
 
@@ -139,7 +173,7 @@ Now press `⌘+Space` to bring up Spotlight Search and search for *Font Book.* N
 	Brew no longer officially supports any version older than Mojave, it may take considerably long to install Brew, or fail entirely on anything older than High Sierra.  
 
 To make this tutorial easier, we will be using the terminal to install a lot of things. We will need `brew` which allows you to install things from the terminal.  
-Open Spotlight Search using `⌘+Space` and search for "Terminal" and open it.  
+Open Spotlight Search using ++cmd+space++ and search for "Terminal" and open it.  
 
 First we need to set Gatekeeper to allow us to install non App Store verified apps. Type the following command below and hit Return.
 ```bash
@@ -235,7 +269,7 @@ Unzip the file and move the font files to your `Fonts` folder in `~/.wine/drive_
 !!! question "Why not install `cjkfonts` in winetricks?"
 	Because it doesn't work properly for visual novels.
 
-#### Step 4. Running the installer.
+#### Step 4. Running the installer
 
 If your VN comes in an .ISO file, you must double click on it to mount it, I will be using Angel Beats! ~1st beat~ for this tutorial. The .ISO file is `ab_1st.iso`.  
 ![ab_1st.iso in Finder](img/vnmac1.jpg)  
@@ -290,6 +324,8 @@ Now go back to [Visual Novel Guide](https://learnjapanese.moe/vn/#looking-up-wor
 
 
 ## GNU/Linux
+
+Visual novels are only Microsoft Windows applications, therefore you must use Wine in order to run them. This works exceptionally well on Linux.  
 
 ### Wine
 
@@ -502,7 +538,7 @@ Back in Lutris, click the plus icon in the corner, add the name of the VN, choos
 ![Image](img/vnlinux5.jpg)  
 
 !!! warning "Vulkan Unsupported Systems"
-	If your system does not support Vulkan, you must disable DXVK in "Runner options". DXVK is also a better implementation of DirectX 9 so we will be keeping it on even though VNs don't use 3D graphics.  
+	If your system does not support Vulkan, you must disable DXVK in "Runner options", this will fallback to regular D3DX9. DXVK is a Vulkan implementation of Direct3D so we will be keeping it on even though VNs don't use 3D graphics.  
 
 Now you can just launch it in Lutris!  
 
@@ -520,82 +556,42 @@ Now go back to [Visual Novel Guide](https://learnjapanese.moe/vn/#looking-up-wor
 
 ## BSD (FreeBSD)
 
-TBA
+Visual novels are only Microsoft Windows applications, therefore you must use Wine in order to run them.
 
 ### Wine
 
 TBA
 
-
 ## Android
-
-TBA
 
 ### Using PPSSSPP Emulator
 
-TBA
+There are a couple of native Android visual novels but these are usually spin-offs/gacha cash-grabs.  
 
-### Running Microsoft Windows XP in QEMU
+The best option is to use [PPSSPP](https://play.google.com/store/apps/details?id=org.ppsspp.ppsspp) emulator and download PSP ROMs.
 
-QEMU (**Q**uick **EMU**lator) is a free and open source virtualizer and emulator that can perform hardware virtualization.
+PSP games are probably the best quality visual novels you can get on a mobile device.
 
-Requirements:
+![Image](img/vnpsp1.jpg)  
 
-- A modern-ish Android, I remember doing this on a phone from 6 years ago, so any phone from recent times will be fine. 
-- 4GB of free space on your device.
-- Windows XP Disc Image. Ask me on Discord if you need help.
-- Termux [(Google Play)](https://play.google.com/store/apps/details?id=com.termux)  
-- VNC Viewer [(Google Play)](https://play.google.com/store/apps/details?id=com.realvnc.viewer.android)  
-- Hacker's Keyboard [(Google Play)](https://play.google.com/store/apps/details?id=org.pocketworkstation.pckeyboard)  
+### Running Microsoft Windows in QEMU
 
-
-#### Step 1. Install QEMU in Termux
-
-```bash
-pkg update
-pkg install qemu-system-i386-headless qemu-utils
-```
-
-After that is done we need to gain access to our Android filesystem.
-
-```bash
-termux-setup-storage
-```
-Allow access when prompted.
-
-#### Step 2. Create QEMU virtual hard disk
-
-```bash
-qemu-img create -f qcow2 WindowsXP.img 4G
-```
-!!! tip "Adjustable variable"
-	You can adjust the capacity of the virtual hard disk by changing the value preceding *G*, e.g. 4G, 8G, 16G and so on.
-
-#### Step 3. Start the virtual machine  
-
-Now that our virtual hard disk is created, we can now launch the VM!
-
-```bash
-qemu-system-i386 -m 512 -smp cores=4,sockets=2 -vnc :0 -drive file=WindowsXP.img,format=qcow2 -cdrom <your_winxp_image>.iso -boot d
-```
-!!! note "Windows XP ISO File"
-	Make sure you point the `-cdrom` argument to your Windows XP ISO. It is located for me at `/storage/emulated/0/Downloads/WXPVOL_EN.iso` so what you'd put in termux is `~/storage/downloads/WXPVOL_EN.iso`
-
-#### Step 4. Connect to the display server
-
-Open VNC Manager and tap the +, add the server `localhost:5900`, now connect.
+deprecated
 
 ## iOS
 
-TBA
-
 ### Non-jailbreak: Using PPSSPP Emulator
 
-TBA
+Again, there *are* in fact native iOS visual novels, but I feel like emulating PSP visual novels is a better idea, just because the games on a PSP console are just going to be *so* much higher quality than games made for phones.
+
+It is a little more tricky to get PPSSPP working on iOS without a jailbreak, but it is definitely possible.  
+You will need:  
+[AltStore](https://altstore.io/) - check the [FAQ](https://altstore.io/faq/) on the website for instructions  
+[PPSSPP IPA](https://build.ppsspp.org/builds/iOS/ppssppbuildbot-org.ppsspp.ppsspp-dev-working-ios.ipa)
 
 ### Jailbreak: Using PPSSPP Emulator
 
-TBA
+PPSSPP can be installed via Cydia package by adding the repository: `https://cydia.ppsspp.org/`.
 
 ## Emulators
 
@@ -631,21 +627,21 @@ Here I'll walk you through the entire process. From installing Windows XP to get
 9. In the "Select start-up disk" dialog box, click the little folder icon, and then click "Add".  
 10. Navigate to the disc image (.ISO) for Windows XP Professional SP3, open it and then click "Choose".  
 11. Now click "Start" and wait for Windows XP to boot into the installation.  
-12. You will be greeted with a blue installation screen. Don't worry. Just keep hitting the `Enter ⏎` key.  
+12. You will be greeted with a blue installation screen. Don't worry. Just keep hitting the ++enter++ key.  
 13. When the initial setup is complete, Windows XP will boot into another installation screen. Wait it out.  
 14. Before installation finishes, it will ask for your name, computer name, password. Just do whatever. I put "shoui" for every field. You will be asked to set a time zone too, do Tokyo because some VNs actually check for Japanese time zone.
 15. Once it finishes installation and reboots, you will be greeted with Windows XP setup. Enjoy the music!  
 16. Click Next, then Yes, then Next, then No, then Next, then No, then put your name, then Finish.  
 17. Wait until Windows XP boots into the desktop. Nostalgic isn't it?  
-18. Turn off your Windows XP virtual machine. (Alt F4 > Turn Off)  
+18. Turn off your Windows XP virtual machine. ++alt+f4++ > Turn Off  
 19. We will now increase the specs of your VM. Click on the VM on the left menu, then click the orange "Settings" button.  
-20. Go in System > Processor, and increase the CPU core count to whatever is on the green bar. For me it's `2` CPUs. I don't really understand what PAE/NX is but enable that anyway.  
+20. Go in System > Processor, and increase the CPU core count to whatever is on the green bar. For me it's `2` CPUs. If you want to use more than 4GB of memory on this VM, enable PAE/NX too.
 21. Now go in Display and enable 3D acceleration and set video memory to `128 MB`
 22. Now launch your VM again by double clicking it in the left menu.
 23. Once you are in the XP desktop. On the VirtualBox window, click "Devices" and then click on "Insert Guest Addons CD Image"  
 24. It will now automatically run VBox Guest Additions setup, install it and reboot your VM. Go in Devices again and set Drag and Drop to Bidirectional. This will allow us to drag and drop files from our actual PC to our VM.  
 25. Now we will enable Japanese locale. Again in "Devices", click on Optical Drives > select the disc image you used to install Windows XP. Exit setup when prompted.  
-26. Now open a Run dialog box, by doing `Win+R`, and enter `intl.cpl`. Go in the `Languages` tab and check "Install files for East Asian languages" now hit Apply. Do not reboot yet.   
+26. Now open a Run dialog box, by doing ++windows+r++, and enter `intl.cpl`. Go in the `Languages` tab and check "Install files for East Asian languages" now hit Apply. Do not reboot yet.   
 27. Go in the Regional Options tab and set format to Japanese and location to Japan. Hit Apply.  
 28. Now go in the Advanced tab and set "Language for non-Unicode programs" to Japanese. Hit Apply. Now reboot your VM when prompted.  
 29. Now go and install some software. I recommend you download these on your actual PC and just drag and drop it into your VM.  
