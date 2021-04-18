@@ -15,12 +15,19 @@
   color: rgba(255, 255, 255, 0.87);
 }
 
-.md-typeset kbd {
+[data-md-color-scheme="slate"] .md-typeset kbd {
 	box-shadow: 0 0.1rem 0 0.05rem hsl(262deg 47% 55%), 0 0.1rem 0 hsl(0deg 0% 0%), 0 -0.1rem 0.2rem #7e56c2 inset;
 	font-size: .78em;
 	color: #d4d4d4;
 
+} 
+
+[data-md-color-scheme="default"] {
+  --md-typeset-kbd-border-color: #7e56c2;
 }
+
+.md-typeset kbd {
+  font-size: .78em;
 
 .md-typeset blockquote {
 	border-left: .2rem solid hsl(262deg 47% 55%);
