@@ -60,7 +60,7 @@ Notice how I haven't mentioned "knowing the grammar" or "having memorized the vo
 
 In language learning, and in anything that requires skill, you are always going to start off struggling for a long time until you get better. As mentioned earlier, many learners (I am guilty of this too) fall into the trap of attempting to master something before ever trying to engage in practice with what they need to work on. For example, a student might fuss over a certain aspect of grammar for way too long and never find the time to move onto something else they should be spending their time with.
 
-**☝ THIS HERE**, ladies and gentlemen, is what we want to avoid. We have to get into the habit of letting go of time-wasters and start doing what we actually need to do. 
+**☝ THIS HERE**, ladies and gentlemen, is what we want to avoid. We have to get into the habit of letting go and start doing what we actually need to do. 
 
 Yes, you won't understand that book or anime perfectly the first time, but that’s not how learning works. It always takes a third, fourth, fifth and even sixth attempt to finally learn something.
 
@@ -77,7 +77,7 @@ Technically, we would refer to this as *input*, but I like the term *immersion* 
 The learning process for the beginner consists of:
 
 - Learning the *hiragana* and *katakana*, which are two of the writing systems of Japanese. 
-- Learning basic vocabulary and their kanji with a software called *Anki*.
+- Learning basic vocabulary and their kanji with a program called *Anki*.
 - Learning grammar through a YouTube playlist.
 - Starting immersion with easy content and with high repetition. This is how you will be spending most of your time.
 
@@ -88,21 +88,42 @@ The learning process for the beginner consists of:
   <figcaption>"Hiragana" and "Katakana" written in their scripts respectively.</figcaption>
 </figure> 
 
-Hiragana and katakana, these two are parts of the Japanese writing system. The 3rd part of it being kanji.
+Hiragana and katakana are two parts of the Japanese writing system. The 3rd part of it being kanji.
 Japanese's writing system can be described as more of a "syllabary" than an alphabet. It is technically wrong to call these alphabets, as each character represents a syllable rather than a vowel or consonant. Take for example, "か", this reads as "ka".  
 
- Hiragana and katakana are collectively referred to as the "**kana**".  
+Hiragana and katakana are collectively referred to as the "**kana**".  
+
+Hiragana and katakana represent every sound in the Japanese language. While you can technically write Japanese entirely in kana, this isn't how real Japanese is usually written, as it uses a combination of kana (hiragana and katakana), and kanji.  
+
 ### Hiragana 
 <figure>
   <img src="/img/hiragana.png" />
   <figcaption>An example of a couple hiragana. This isn't all of them.</figcaption>
 </figure> 
-Hiragana can be described as the "main alphabet" of Japanese. It's used in grammatical things, parts of words with Japanese origin, for words that aren't usually written in kanji, and sometimes names. It's the curly and cute variant of kana.
+Hiragana can be described as the "main alphabet" of Japanese. It's the curly and cute variant of kana.  
+It is usually used in:  
+
+- grammatical things  
+- parts of words with Japanese origin  
+- words that aren't usually written in *kanji*  
+
+It may also be used in:  
+
+- names  
 
 ### Katakana
 
 ![Katakana](img/katakana.png)
-Katakana is the angular and pointy version of kana. It has the exact same sounds as hiragana. It's used in loan words (words borrowed from other languages like English), onomatopoeia words (Japanese is full of these!) and slang words. It may also be used in names, mainly foreign names.  
+Katakana is the angular and pointy version of kana. It has the exact same sounds as hiragana. 
+It is usually used in:  
+
+- foreign, loan words (words borrowed from other languages like English)
+- onomatopoeia words (Japanese is full of these!) 
+- slang words. 
+
+It may also be used in:  
+
+- names, mainly foreign names.  
 
 ### How you are going to learn the Kana
 
@@ -178,7 +199,7 @@ I repeat,
 
 Every language has A LOT of words, and different words have different meanings, so Chinese, and Japanese for whatever reason decided they are going to use kanji to represent these different kind of words and their different meanings. That is why there are so many of them. That is why you shouldn't let them scare you because they are meant to be learned along with the words that use them.  
 
-  
+
 
 
 
